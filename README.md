@@ -41,4 +41,4 @@ This rewrite keeps the entropy gap from the local timing variant and the
 Gaussian confidence difference from the separate GBD checkpoint evaluator.
 The latter is an additional heuristic, distinct from STRIP. The sample sizes,
 fixed overlays and aligned evaluation differ from earlier experiments.
-Redistribution rights remain under review.
+The maintainer authorized publication of this standalone adaptation. The cited upstream code repositories did not provide explicit licenses when checked; no upstream license or additional licensing grant is asserted.

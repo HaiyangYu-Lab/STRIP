@@ -42,3 +42,28 @@ This reduced CPU evaluation uses eight overlays instead of 100 and common
 draws across checkpoints. Stored triggered inputs can differ in scale or fail
 to activate the intended target. These results describe the supplied assets
 only. Reproducing exact values requires the private inputs and checkpoints.
+
+## Follow-up: trigger location and overlay budget
+
+In a new paired held-out comparison (eight benign and eight positive checkpoints
+per condition, 64 clean calibration and 128 evaluation pairs), the same normalized
+entropy statistic and gap rule were evaluated with eight overlays, matched
+BadNets trigger locations, and then 100 overlays. All variants were fixed before
+held-out scoring.
+
+| Condition | Stored / 8 overlays | Matched / 8 overlays | Matched / 100 overlays (input AUROC) |
+|---|---:|---:|---:|
+| BadNets | .4950 | .7581 | .8238 |
+| BPP | .4885 | .4885 | .4827 |
+| WaNet | .9720 | .9720 | .9843 |
+
+The 100-overlay entropy-gap rule flagged 8/8 BadNets and 8/8 WaNet positives,
+with zero observed false positives in both conditions; it flagged no BPP positives.
+BPP retained unchanged pairs. Matching requires known training metadata; verify
+placement and target response rather than assuming a common poison file matches
+all models. For model-specific files, a one-ID CLI invocation evaluates the
+corresponding positive/control pair. The shipped CLI uses eight overlays;
+the `measure` and `entropy` functions accept caller-supplied overlay tensors.
+The 100-overlay and pixel-space comparisons used a private fixed-partition harness,
+with separate overlay, calibration and query sets. These are configuration/data
+comparisons, not a change to the original score or a new CLI default.
